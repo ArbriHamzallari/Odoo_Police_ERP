@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Incident Category Views -->
+    <record id="view_police_incident_category_tree" model="ir.ui.view">
+        <field name="name">police.incident.category.tree</field>
+        <field name="model">police.incident.category</field>
+        <field name="arch" type="xml">
+            <tree string="Categories">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="police_category"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_incident_category_form" model="ir.ui.view">
+        <field name="name">police.incident.category.form</field>
+        <field name="model">police.incident.category</field>
+        <field name="arch" type="xml">
+            <form string="Incident Category">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="police_category"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" widget="text"/>
+                    </group>
+                    <notebook>
+                        <page string="Keyword Rules">
+                            <field name="keyword_rule_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="keyword"/>
+                                    <field name="weight"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_incident_category" model="ir.actions.act_window">
+        <field name="name">Incident Categories</field>
+        <field name="res_model">police.incident.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Keyword Rule Views -->
+    <record id="view_police_keyword_rule_tree" model="ir.ui.view">
+        <field name="name">police.keyword.rule.tree</field>
+        <field name="model">police.keyword.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Keyword Rules">
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="keyword"/>
+                <field name="weight"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_keyword_rule_form" model="ir.ui.view">
+        <field name="name">police.keyword.rule.form</field>
+        <field name="model">police.keyword.rule</field>
+        <field name="arch" type="xml">
+            <form string="Keyword Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                            <field name="keyword"/>
+                        </group>
+                        <group>
+                            <field name="weight"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_keyword_rule" model="ir.actions.act_window">
+        <field name="name">Keyword Rules</field>
+        <field name="res_model">police.keyword.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Incident Report Views -->
+    <record id="view_police_incident_report_tree" model="ir.ui.view">
+        <field name="name">police.incident.report.tree</field>
+        <field name="model">police.incident.report</field>
+        <field name="arch" type="xml">
+            <tree string="Incident Reports">
+                <field name="name"/>
+                <field name="reporter_name"/>
+                <field name="category_id"/>
+                <field name="priority" widget="badge" decoration-info="priority == 'low'" decoration-warning="priority == 'medium'" decoration-danger="priority in ('high', 'urgent')"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'" decoration-danger="state == 'rejected'" decoration-info="state == 'closed'"/>
+                <field name="reported_at"/>
+                <field name="district_id"/>
+                <field name="hq_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_incident_report_form" model="ir.ui.view">
+        <field name="name">police.incident.report.form</field>
+        <field name="model">police.incident.report</field>
+        <field name="arch" type="xml">
+            <form string="Incident Report">
+                <header>
+                    <button name="action_confirm_and_dispatch" string="Confirm &amp; Auto-Dispatch" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="action_reject" string="Reject" type="object" attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,confirmed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_case" icon="fa-folder-open" attrs="{'invisible': [('case_id', '=', False)]}">
+                            <field name="case_id" widget="statinfo" string="Case" attrs="{'invisible': [('case_id', '=', False)]}"/>
+                        </button>
+                        <button class="oe_stat_button" type="action" name="%(action_police_dispatch_assignment)d" icon="fa-users" attrs="{'invisible': [('case_id', '=', False)]}" context="{'search_default_case_id': case_id}">
+                            <field name="dispatch_assignment_ids" widget="statinfo" string="Dispatched" attrs="{'invisible': [('case_id', '=', False)]}"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                            <field name="police_category" readonly="1"/>
+                            <field name="priority"/>
+                            <field name="reported_at"/>
+                            <field name="reporter_type"/>
+                        </group>
+                        <group>
+                            <field name="location_id"/>
+                            <field name="district_id" readonly="1"/>
+                            <field name="hq_id" readonly="1"/>
+                            <field name="case_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Coordinates (if location not selected)">
+                        <group>
+                            <field name="incident_lat"/>
+                            <field name="incident_lng"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" widget="text" placeholder="Describe the incident..."/>
+                    </group>
+                    <notebook>
+                        <page string="Reporter Information">
+                            <group>
+                                <group>
+                                    <field name="reporter_partner_id"/>
+                                    <field name="reporter_name"/>
+                                </group>
+                                <group>
+                                    <field name="reporter_phone"/>
+                                    <field name="reporter_email"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Medical/Forensics Triggers">
+                            <group>
+                                <group>
+                                    <field name="victims_present"/>
+                                    <field name="injury_possible"/>
+                                    <field name="forensics_needed"/>
+                                </group>
+                                <group>
+                                    <field name="needs_medical_help" readonly="1"/>
+                                    <field name="needs_forensics" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Related Requests" attrs="{'invisible': [('case_id', '=', False)]}">
+                            <group>
+                                <group string="Medical Requests">
+                                    <field name="medical_request_ids" nolabel="1">
+                                        <tree>
+                                            <field name="name"/>
+                                            <field name="state"/>
+                                            <field name="requested_at"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Forensics Requests">
+                                    <field name="forensics_request_ids" nolabel="1">
+                                        <tree>
+                                            <field name="name"/>
+                                            <field name="request_type"/>
+                                            <field name="state"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_incident_report" model="ir.actions.act_window">
+        <field name="name">Incident Reports</field>
+        <field name="res_model">police.incident.report</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first incident report!
+            </p>
+        </field>
+    </record>
+</odoo>
+
+

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_police_incident_report" model="ir.sequence">
+            <field name="name">Incident Report Sequence</field>
+            <field name="code">police.incident.report</field>
+            <field name="prefix">IR</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_police_case" model="ir.sequence">
+            <field name="name">Case Sequence</field>
+            <field name="code">police.case</field>
+            <field name="prefix">CASE</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_police_patrol" model="ir.sequence">
+            <field name="name">Patrol Sequence</field>
+            <field name="code">police.patrol</field>
+            <field name="prefix">PAT</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_police_medical_request" model="ir.sequence">
+            <field name="name">Medical Request Sequence</field>
+            <field name="code">police.medical.request</field>
+            <field name="prefix">MED</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_police_forensics_request" model="ir.sequence">
+            <field name="name">Forensics Request Sequence</field>
+            <field name="code">police.forensics.request</field>
+            <field name="prefix">FOR</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_police_witness_statement" model="ir.sequence">
+            <field name="name">Witness Statement Sequence</field>
+            <field name="code">police.witness.statement</field>
+            <field name="prefix">WIT</field>
+            <field name="padding">6</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+    </data>
+</odoo>
+
+

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Route Views -->
+    <record id="view_police_route_tree" model="ir.ui.view">
+        <field name="name">police.route.tree</field>
+        <field name="model">police.route</field>
+        <field name="arch" type="xml">
+            <tree string="Routes">
+                <field name="name"/>
+                <field name="district_id"/>
+                <field name="risk_score"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_route_form" model="ir.ui.view">
+        <field name="name">police.route.form</field>
+        <field name="model">police.route</field>
+        <field name="arch" type="xml">
+            <form string="Route">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="district_id"/>
+                            <field name="risk_score"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Waypoints">
+                            <field name="waypoint_ids">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="location_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Patrols">
+                            <field name="patrol_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="date_start"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_route" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">police.route</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Route Waypoint Views -->
+    <record id="view_police_route_waypoint_tree" model="ir.ui.view">
+        <field name="name">police.route.waypoint.tree</field>
+        <field name="model">police.route.waypoint</field>
+        <field name="arch" type="xml">
+            <tree string="Waypoints">
+                <field name="route_id"/>
+                <field name="sequence" widget="handle"/>
+                <field name="location_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_route_waypoint_form" model="ir.ui.view">
+        <field name="name">police.route.waypoint.form</field>
+        <field name="model">police.route.waypoint</field>
+        <field name="arch" type="xml">
+            <form string="Route Waypoint">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="route_id"/>
+                            <field name="sequence"/>
+                            <field name="location_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_route_waypoint" model="ir.actions.act_window">
+        <field name="name">Route Waypoints</field>
+        <field name="res_model">police.route.waypoint</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Patrol Views -->
+    <record id="view_police_patrol_tree" model="ir.ui.view">
+        <field name="name">police.patrol.tree</field>
+        <field name="model">police.patrol</field>
+        <field name="arch" type="xml">
+            <tree string="Patrols">
+                <field name="name"/>
+                <field name="district_id"/>
+                <field name="route_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_patrol_form" model="ir.ui.view">
+        <field name="name">police.patrol.form</field>
+        <field name="model">police.patrol</field>
+        <field name="arch" type="xml">
+            <form string="Patrol">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,active,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="action" name="%(action_police_patrol_recommendation)d" icon="fa-lightbulb-o" attrs="{'invisible': [('recommendation_id', '=', False)]}" context="{'res_id': recommendation_id}">
+                            <field name="recommendation_id" widget="statinfo" string="Recommendation" attrs="{'invisible': [('recommendation_id', '=', False)]}"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="district_id"/>
+                            <field name="hq_id"/>
+                            <field name="category_id"/>
+                            <field name="leader_id"/>
+                            <field name="route_id"/>
+                            <field name="recommendation_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Officers">
+                            <field name="officer_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="GPS Logs">
+                            <field name="gps_log_ids">
+                                <tree>
+                                    <field name="timestamp"/>
+                                    <field name="lat"/>
+                                    <field name="lng"/>
+                                    <field name="speed"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_patrol" model="ir.actions.act_window">
+        <field name="name">Patrols</field>
+        <field name="res_model">police.patrol</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first patrol!
+            </p>
+        </field>
+    </record>
+
+    <!-- GPS Log Views -->
+    <record id="view_police_gps_log_tree" model="ir.ui.view">
+        <field name="name">police.gps.log.tree</field>
+        <field name="model">police.gps.log</field>
+        <field name="arch" type="xml">
+            <tree string="GPS Logs">
+                <field name="patrol_id"/>
+                <field name="timestamp"/>
+                <field name="lat"/>
+                <field name="lng"/>
+                <field name="speed"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_gps_log_form" model="ir.ui.view">
+        <field name="name">police.gps.log.form</field>
+        <field name="model">police.gps.log</field>
+        <field name="arch" type="xml">
+            <form string="GPS Log">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patrol_id"/>
+                            <field name="timestamp"/>
+                        </group>
+                        <group>
+                            <field name="lat"/>
+                            <field name="lng"/>
+                            <field name="speed"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_gps_log" model="ir.actions.act_window">
+        <field name="name">GPS Logs</field>
+        <field name="res_model">police.gps.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
+

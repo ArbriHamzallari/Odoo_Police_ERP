@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hotspot Bucket Views -->
+    <record id="view_police_hotspot_bucket_tree" model="ir.ui.view">
+        <field name="name">police.hotspot.bucket.tree</field>
+        <field name="model">police.hotspot.bucket</field>
+        <field name="arch" type="xml">
+            <tree string="Hotspot Buckets">
+                <field name="district_id"/>
+                <field name="hq_id"/>
+                <field name="geobucket_key"/>
+                <field name="center_lat"/>
+                <field name="center_lon"/>
+                <field name="incident_count_7d"/>
+                <field name="incident_count_30d"/>
+                <field name="weighted_score"/>
+                <field name="risk_level" widget="badge" decoration-info="risk_level == 'low'" decoration-warning="risk_level == 'medium'" decoration-danger="risk_level in ('high', 'critical')"/>
+                <field name="is_hot" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_hotspot_bucket_form" model="ir.ui.view">
+        <field name="name">police.hotspot.bucket.form</field>
+        <field name="model">police.hotspot.bucket</field>
+        <field name="arch" type="xml">
+            <form string="Hotspot Bucket">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="district_id"/>
+                            <field name="hq_id"/>
+                            <field name="category_id"/>
+                            <field name="time_window"/>
+                        </group>
+                        <group>
+                            <field name="window_start"/>
+                            <field name="window_end"/>
+                            <field name="risk_level"/>
+                            <field name="trend"/>
+                            <field name="is_hot"/>
+                        </group>
+                    </group>
+                    <group string="Location">
+                        <group>
+                            <field name="geobucket_key"/>
+                            <field name="center_lat"/>
+                            <field name="center_lon"/>
+                        </group>
+                    </group>
+                    <group string="Statistics">
+                        <group>
+                            <field name="incident_count_7d"/>
+                            <field name="incident_count_30d"/>
+                            <field name="case_count"/>
+                            <field name="weighted_score"/>
+                            <field name="last_computed"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_hotspot_bucket" model="ir.actions.act_window">
+        <field name="name">Hotspot Buckets</field>
+        <field name="res_model">police.hotspot.bucket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Hotspot buckets will be generated automatically by analytics.
+            </p>
+        </field>
+    </record>
+</odoo>
+
+

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Patrol Recommendation Views -->
+    <record id="view_police_patrol_recommendation_tree" model="ir.ui.view">
+        <field name="name">police.patrol.recommendation.tree</field>
+        <field name="model">police.patrol.recommendation</field>
+        <field name="arch" type="xml">
+            <tree string="Patrol Recommendations">
+                <field name="name"/>
+                <field name="hotspot_bucket_id"/>
+                <field name="district_id"/>
+                <field name="priority" widget="badge"/>
+                <field name="state" widget="badge"/>
+                <field name="suggested_time_window_start"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_patrol_recommendation_form" model="ir.ui.view">
+        <field name="name">police.patrol.recommendation.form</field>
+        <field name="model">police.patrol.recommendation</field>
+        <field name="arch" type="xml">
+            <form string="Patrol Recommendation">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,patrol_created"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="hotspot_bucket_id"/>
+                            <field name="district_id" readonly="1"/>
+                            <field name="hq_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="priority"/>
+                            <field name="state"/>
+                            <field name="patrol_id"/>
+                        </group>
+                    </group>
+                    <group string="Suggested Time Window">
+                        <group>
+                            <field name="suggested_time_window_start"/>
+                            <field name="suggested_time_window_end"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="route_seed_points" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_patrol_recommendation" model="ir.actions.act_window">
+        <field name="name">Patrol Recommendations</field>
+        <field name="res_model">police.patrol.recommendation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+

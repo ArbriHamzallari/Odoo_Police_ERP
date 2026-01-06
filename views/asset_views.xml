@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Asset Views -->
+    <record id="view_police_asset_tree" model="ir.ui.view">
+        <field name="name">police.asset.tree</field>
+        <field name="model">police.asset</field>
+        <field name="arch" type="xml">
+            <tree string="Assets">
+                <field name="name"/>
+                <field name="asset_type"/>
+                <field name="serial_no"/>
+                <field name="state" widget="badge"/>
+                <field name="assigned_to_id"/>
+                <field name="next_service_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_asset_form" model="ir.ui.view">
+        <field name="name">police.asset.form</field>
+        <field name="model">police.asset</field>
+        <field name="arch" type="xml">
+            <form string="Asset">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="available,assigned,maintenance"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="asset_type"/>
+                            <field name="serial_no"/>
+                            <field name="purchase_date"/>
+                        </group>
+                        <group>
+                            <field name="assigned_to_id"/>
+                            <field name="current_assignment_id" readonly="1"/>
+                            <field name="next_service_date"/>
+                            <field name="usage_counter"/>
+                        </group>
+                    </group>
+                    <group string="Category Restrictions">
+                        <group>
+                            <field name="asset_category_id"/>
+                            <field name="allowed_police_category_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Assignments">
+                            <field name="assignment_ids">
+                                <tree>
+                                    <field name="officer_id"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Service Logs">
+                            <field name="service_log_ids" nolabel="1">
+                                <tree>
+                                    <field name="service_date"/>
+                                    <field name="service_type"/>
+                                    <field name="outcome"/>
+                                    <field name="performed_by"/>
+                                    <field name="cost"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="service_date"/>
+                                                <field name="service_type"/>
+                                                <field name="outcome"/>
+                                            </group>
+                                            <group>
+                                                <field name="performed_by"/>
+                                                <field name="cost"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="notes" widget="text"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_asset" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">police.asset</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first asset!
+            </p>
+        </field>
+    </record>
+
+    <!-- Asset Assignment Views -->
+    <record id="view_police_asset_assignment_tree" model="ir.ui.view">
+        <field name="name">police.asset.assignment.tree</field>
+        <field name="model">police.asset.assignment</field>
+        <field name="arch" type="xml">
+            <tree string="Assignments">
+                <field name="asset_id"/>
+                <field name="officer_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_asset_assignment_form" model="ir.ui.view">
+        <field name="name">police.asset.assignment.form</field>
+        <field name="model">police.asset.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Asset Assignment">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="asset_id"/>
+                            <field name="officer_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_asset_assignment" model="ir.actions.act_window">
+        <field name="name">Asset Assignments</field>
+        <field name="res_model">police.asset.assignment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Maintenance Plan Views -->
+    <record id="view_police_maintenance_plan_tree" model="ir.ui.view">
+        <field name="name">police.maintenance.plan.tree</field>
+        <field name="model">police.maintenance.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Maintenance Plans">
+                <field name="name"/>
+                <field name="asset_type"/>
+                <field name="interval_days"/>
+                <field name="interval_usage"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_maintenance_plan_form" model="ir.ui.view">
+        <field name="name">police.maintenance.plan.form</field>
+        <field name="model">police.maintenance.plan</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Plan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="asset_type"/>
+                        </group>
+                        <group>
+                            <field name="interval_days"/>
+                            <field name="interval_usage"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_maintenance_plan" model="ir.actions.act_window">
+        <field name="name">Maintenance Plans</field>
+        <field name="res_model">police.maintenance.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
+

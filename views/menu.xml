@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_police_erp_root" name="Police ERP" sequence="100"/>
+
+    <!-- Organization Menu -->
+    <menuitem id="menu_police_erp_organization" name="Organization" parent="menu_police_erp_root" sequence="5"/>
+    <menuitem id="menu_police_category" name="Police Categories" parent="menu_police_erp_organization" action="action_police_category" sequence="10"/>
+    <menuitem id="menu_police_hq" name="Headquarters" parent="menu_police_erp_organization" action="action_police_hq" sequence="20"/>
+
+    <!-- Geography Menu -->
+    <menuitem id="menu_police_erp_geography" name="Geography" parent="menu_police_erp_root" sequence="10"/>
+    <menuitem id="menu_police_district" name="Districts" parent="menu_police_erp_geography" action="action_police_district" sequence="10"/>
+    <menuitem id="menu_police_location" name="Locations" parent="menu_police_erp_geography" action="action_police_location" sequence="20"/>
+
+    <!-- Incidents Menu -->
+    <menuitem id="menu_police_erp_incidents" name="Incidents" parent="menu_police_erp_root" sequence="20"/>
+    <menuitem id="menu_police_incident_report" name="Reports" parent="menu_police_erp_incidents" action="action_police_incident_report" sequence="10"/>
+    <menuitem id="menu_police_incident_category" name="Categories" parent="menu_police_erp_incidents" action="action_police_incident_category" sequence="20"/>
+    <menuitem id="menu_police_keyword_rule" name="Keyword Rules" parent="menu_police_erp_incidents" action="action_police_keyword_rule" sequence="30"/>
+
+    <!-- Cases Menu -->
+    <menuitem id="menu_police_erp_cases" name="Cases" parent="menu_police_erp_root" sequence="30"/>
+    <menuitem id="menu_police_case" name="Cases" parent="menu_police_erp_cases" action="action_police_case" sequence="10"/>
+    <menuitem id="menu_police_dispatch_assignment" name="Dispatch Assignments" parent="menu_police_erp_cases" action="action_police_dispatch_assignment" sequence="15"/>
+    <menuitem id="menu_police_case_task" name="Case Tasks" parent="menu_police_erp_cases" action="action_police_case_task" sequence="20"/>
+    <menuitem id="menu_police_person" name="People" parent="menu_police_erp_cases" action="action_police_person" sequence="30"/>
+    <menuitem id="menu_police_evidence" name="Evidence" parent="menu_police_erp_cases" action="action_police_evidence" sequence="40"/>
+    <menuitem id="menu_police_witness_statement" name="Witness Statements" parent="menu_police_erp_cases" action="action_police_witness_statement" sequence="50"/>
+    <menuitem id="menu_police_medical_request" name="Medical Requests" parent="menu_police_erp_cases" action="action_police_medical_request" sequence="60"/>
+    <menuitem id="menu_police_forensics_request" name="Forensics Requests" parent="menu_police_erp_cases" action="action_police_forensics_request" sequence="70"/>
+
+    <!-- Patrols Menu -->
+    <menuitem id="menu_police_erp_patrols" name="Patrols" parent="menu_police_erp_root" sequence="40"/>
+    <menuitem id="menu_police_patrol" name="Patrols" parent="menu_police_erp_patrols" action="action_police_patrol" sequence="10"/>
+    <menuitem id="menu_police_patrol_recommendation" name="Recommendations" parent="menu_police_erp_patrols" action="action_police_patrol_recommendation" sequence="15"/>
+    <menuitem id="menu_police_route" name="Routes" parent="menu_police_erp_patrols" action="action_police_route" sequence="20"/>
+    <menuitem id="menu_police_route_waypoint" name="Waypoints" parent="menu_police_erp_patrols" action="action_police_route_waypoint" sequence="30"/>
+    <menuitem id="menu_police_gps_log" name="GPS Logs" parent="menu_police_erp_patrols" action="action_police_gps_log" sequence="40"/>
+
+    <!-- Staff Menu -->
+    <menuitem id="menu_police_erp_staff" name="Staff" parent="menu_police_erp_root" sequence="50"/>
+    <menuitem id="menu_police_rank" name="Ranks" parent="menu_police_erp_staff" action="action_police_rank" sequence="10"/>
+    <menuitem id="menu_police_shift" name="Shifts" parent="menu_police_erp_staff" action="action_police_shift" sequence="20"/>
+    <menuitem id="menu_police_roster_line" name="Rosters" parent="menu_police_erp_staff" action="action_police_roster_line" sequence="30"/>
+    <menuitem id="menu_police_performance_period" name="Performance" parent="menu_police_erp_staff" action="action_police_performance_period" sequence="40"/>
+
+    <!-- Assets Menu -->
+    <menuitem id="menu_police_erp_assets" name="Assets" parent="menu_police_erp_root" sequence="60"/>
+    <menuitem id="menu_police_asset" name="Assets" parent="menu_police_erp_assets" action="action_police_asset" sequence="10"/>
+    <menuitem id="menu_police_asset_assignment" name="Assignments" parent="menu_police_erp_assets" action="action_police_asset_assignment" sequence="20"/>
+    <menuitem id="menu_police_maintenance_plan" name="Maintenance Plans" parent="menu_police_erp_assets" action="action_police_maintenance_plan" sequence="30"/>
+
+    <!-- Analytics Menu -->
+    <menuitem id="menu_police_erp_analytics" name="Analytics" parent="menu_police_erp_root" sequence="70"/>
+    <menuitem id="menu_police_hotspot_bucket" name="Hotspot Buckets" parent="menu_police_erp_analytics" action="action_police_hotspot_bucket" sequence="10"/>
+</odoo>
+
+

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rank Views -->
+    <record id="view_police_rank_tree" model="ir.ui.view">
+        <field name="name">police.rank.tree</field>
+        <field name="model">police.rank</field>
+        <field name="arch" type="xml">
+            <tree string="Ranks">
+                <field name="name"/>
+                <field name="level"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_rank_form" model="ir.ui.view">
+        <field name="name">police.rank.form</field>
+        <field name="model">police.rank</field>
+        <field name="arch" type="xml">
+            <form string="Rank">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="level"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Employees">
+                            <field name="employee_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="badge_no"/>
+                                    <field name="availability_state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_rank" model="ir.actions.act_window">
+        <field name="name">Ranks</field>
+        <field name="res_model">police.rank</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Employee Extension Views -->
+    <record id="view_hr_employee_form_inherit_police" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.police</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_ids']" position="after">
+                <group string="Police Information">
+                    <group>
+                        <field name="is_officer"/>
+                        <field name="badge_no"/>
+                        <field name="rank_id"/>
+                        <field name="police_category_id"/>
+                    </group>
+                    <group>
+                        <field name="home_district_id"/>
+                        <field name="hq_id"/>
+                        <field name="availability_state"/>
+                        <field name="current_status" widget="badge"/>
+                    </group>
+                </group>
+                <group string="Location">
+                    <group>
+                        <field name="current_lat"/>
+                        <field name="current_lng"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Views -->
+    <record id="view_police_shift_tree" model="ir.ui.view">
+        <field name="name">police.shift.tree</field>
+        <field name="model">police.shift</field>
+        <field name="arch" type="xml">
+            <tree string="Shifts">
+                <field name="name"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="weekday_mask"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_shift_form" model="ir.ui.view">
+        <field name="name">police.shift.form</field>
+        <field name="model">police.shift</field>
+        <field name="arch" type="xml">
+            <form string="Shift">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="weekday_mask"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Roster Lines">
+                            <field name="roster_line_ids">
+                                <tree>
+                                    <field name="officer_id"/>
+                                    <field name="date"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_shift" model="ir.actions.act_window">
+        <field name="name">Shifts</field>
+        <field name="res_model">police.shift</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Roster Line Views -->
+    <record id="view_police_roster_line_tree" model="ir.ui.view">
+        <field name="name">police.roster.line.tree</field>
+        <field name="model">police.roster.line</field>
+        <field name="arch" type="xml">
+            <tree string="Roster Lines">
+                <field name="station_id"/>
+                <field name="officer_id"/>
+                <field name="shift_id"/>
+                <field name="date"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_roster_line_form" model="ir.ui.view">
+        <field name="name">police.roster.line.form</field>
+        <field name="model">police.roster.line</field>
+        <field name="arch" type="xml">
+            <form string="Roster Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="station_id"/>
+                            <field name="officer_id"/>
+                            <field name="shift_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_roster_line" model="ir.actions.act_window">
+        <field name="name">Rosters</field>
+        <field name="res_model">police.roster.line</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Performance Period Views -->
+    <record id="view_police_performance_period_tree" model="ir.ui.view">
+        <field name="name">police.performance.period.tree</field>
+        <field name="model">police.performance.period</field>
+        <field name="arch" type="xml">
+            <tree string="Performance Periods">
+                <field name="officer_id"/>
+                <field name="month"/>
+                <field name="year"/>
+                            <field name="cases_closed_count"/>
+                <field name="incidents_resolved"/>
+                <field name="patrols_completed"/>
+                <field name="score" widget="float"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_performance_period_form" model="ir.ui.view">
+        <field name="name">police.performance.period.form</field>
+        <field name="model">police.performance.period</field>
+        <field name="arch" type="xml">
+            <form string="Performance Period">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="officer_id"/>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="cases_assigned_count"/>
+                            <field name="cases_closed_count"/>
+                            <field name="incidents_resolved"/>
+                            <field name="patrols_completed"/>
+                            <field name="avg_response_time_minutes"/>
+                            <field name="evidence_items_collected"/>
+                            <field name="witness_statements_taken"/>
+                            <field name="reports_submitted_count"/>
+                            <field name="late_checkins_count"/>
+                            <field name="missed_checkouts_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="score" readonly="1" widget="float"/>
+                        <field name="promotion_suggested" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_performance_period" model="ir.actions.act_window">
+        <field name="name">Performance Periods</field>
+        <field name="res_model">police.performance.period</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
+

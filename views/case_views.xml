@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Case Views -->
+    <record id="view_police_case_tree" model="ir.ui.view">
+        <field name="name">police.case.tree</field>
+        <field name="model">police.case</field>
+        <field name="arch" type="xml">
+            <tree string="Cases">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="category_id"/>
+                <field name="priority" widget="badge" decoration-info="priority == 'low'" decoration-warning="priority == 'medium'" decoration-danger="priority in ('high', 'urgent')"/>
+                <field name="state" widget="badge"/>
+                <field name="lead_officer_id"/>
+                <field name="opened_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_case_form" model="ir.ui.view">
+        <field name="name">police.case.form</field>
+        <field name="model">police.case</field>
+        <field name="arch" type="xml">
+            <form string="Case">
+                <header>
+                    <button name="action_close" string="Close Case" type="object" class="oe_highlight" attrs="{'invisible': [('state', '==', 'closed'), ('can_close', '=', False)]}" attrs="{'readonly': [('can_close', '=', False)]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,in_progress,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="%(action_police_incident_report)d" icon="fa-file-text" attrs="{'invisible': [('incident_id', '=', False)]}" context="{'res_id': incident_id}">
+                            <field name="incident_id" widget="statinfo" string="Incident" attrs="{'invisible': [('incident_id', '=', False)]}"/>
+                        </button>
+                        <button class="oe_stat_button" type="action" name="%(action_police_dispatch_assignment)d" icon="fa-users" context="{'search_default_case_id': active_id}">
+                            <field name="dispatch_assignment_ids" widget="statinfo" string="Dispatched"/>
+                        </button>
+                        <button class="oe_stat_button" type="action" name="%(action_police_evidence)d" icon="fa-archive" context="{'search_default_case_id': active_id}">
+                            <field name="evidence_ids" widget="statinfo" string="Evidence"/>
+                        </button>
+                        <button class="oe_stat_button" type="action" name="%(action_police_witness_statement)d" icon="fa-comments" context="{'search_default_case_id': active_id}">
+                            <field name="witness_statement_ids" widget="statinfo" string="Witnesses"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="title"/>
+                            <field name="incident_id" readonly="1"/>
+                            <field name="category_id"/>
+                            <field name="priority"/>
+                        </group>
+                        <group>
+                            <field name="opened_at"/>
+                            <field name="closed_at" readonly="1"/>
+                            <field name="location_id"/>
+                            <field name="district_id" readonly="1"/>
+                            <field name="hq_id" readonly="1"/>
+                            <field name="workload_score" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Auto-close Conditions" attrs="{'invisible': [('state', '==', 'closed')]}">
+                        <group>
+                            <field name="no_evidence_flag"/>
+                            <field name="no_witnesses_flag"/>
+                            <field name="leader_approval"/>
+                            <field name="can_close" readonly="1" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="Final Report" attrs="{'invisible': [('state', '==', 'closed')]}">
+                        <field name="final_report_summary" widget="text" placeholder="Enter final report summary..."/>
+                    </group>
+                    <notebook>
+                        <page string="Officers">
+                            <group>
+                                <group>
+                                    <field name="lead_officer_id" string="Case Leader"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="assigned_officer_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Dispatch Assignments">
+                            <field name="dispatch_assignment_ids" nolabel="1">
+                                <tree>
+                                    <field name="officer_id"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="dispatch_time"/>
+                                    <field name="arrival_time"/>
+                                    <field name="distance_km"/>
+                                    <field name="eta_minutes"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="officer_id"/>
+                                                <field name="assigned_role_on_scene"/>
+                                            </group>
+                                            <group>
+                                                <field name="state"/>
+                                                <field name="dispatch_time"/>
+                                                <field name="arrival_time"/>
+                                                <field name="completion_time"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="distance_km"/>
+                                            <field name="eta_minutes"/>
+                                        </group>
+                                        <group>
+                                            <field name="notes" widget="text"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Timeline">
+                            <field name="timeline_ids" nolabel="1">
+                                <tree>
+                                    <field name="timestamp"/>
+                                    <field name="action_type"/>
+                                    <field name="description"/>
+                                    <field name="officer_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Tasks">
+                            <field name="task_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="assigned_to_id"/>
+                                    <field name="deadline"/>
+                                    <field name="state" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Evidence">
+                            <field name="evidence_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="evidence_type"/>
+                                    <field name="chain_of_custody_status"/>
+                                    <field name="collected_at"/>
+                                    <field name="collected_by_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Witness Statements">
+                            <field name="witness_statement_ids" nolabel="1">
+                                <tree>
+                                    <field name="witness_name"/>
+                                    <field name="witness_contact"/>
+                                    <field name="taken_at"/>
+                                    <field name="taken_by_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Medical/Forensics">
+                            <group>
+                                <group string="Medical Requests">
+                                    <field name="medical_request_ids" nolabel="1">
+                                        <tree>
+                                            <field name="name"/>
+                                            <field name="state"/>
+                                            <field name="requested_at"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                                <group string="Forensics Requests">
+                                    <field name="forensics_request_ids" nolabel="1">
+                                        <tree>
+                                            <field name="name"/>
+                                            <field name="request_type"/>
+                                            <field name="state"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="People">
+                            <field name="person_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_case" model="ir.actions.act_window">
+        <field name="name">Cases</field>
+        <field name="res_model">police.case</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first case!
+            </p>
+        </field>
+    </record>
+
+    <!-- Case Task Views -->
+    <record id="view_police_case_task_tree" model="ir.ui.view">
+        <field name="name">police.case.task.tree</field>
+        <field name="model">police.case.task</field>
+        <field name="arch" type="xml">
+            <tree string="Tasks">
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="assigned_to_id"/>
+                <field name="deadline"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_case_task_form" model="ir.ui.view">
+        <field name="name">police.case.task.form</field>
+        <field name="model">police.case.task</field>
+        <field name="arch" type="xml">
+            <form string="Case Task">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="case_id"/>
+                            <field name="assigned_to_id"/>
+                        </group>
+                        <group>
+                            <field name="deadline"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_case_task" model="ir.actions.act_window">
+        <field name="name">Case Tasks</field>
+        <field name="res_model">police.case.task</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Person Views -->
+    <record id="view_police_person_tree" model="ir.ui.view">
+        <field name="name">police.person.tree</field>
+        <field name="model">police.person</field>
+        <field name="arch" type="xml">
+            <tree string="People">
+                <field name="name"/>
+                <field name="national_id"/>
+                <field name="person_type"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_person_form" model="ir.ui.view">
+        <field name="name">police.person.form</field>
+        <field name="model">police.person</field>
+        <field name="arch" type="xml">
+            <form string="Person">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="national_id"/>
+                            <field name="person_type"/>
+                        </group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="address" widget="text"/>
+                    </group>
+                    <notebook>
+                        <page string="Related Cases">
+                            <field name="case_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_person" model="ir.actions.act_window">
+        <field name="name">People</field>
+        <field name="res_model">police.person</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Evidence Views -->
+    <record id="view_police_evidence_tree" model="ir.ui.view">
+        <field name="name">police.evidence.tree</field>
+        <field name="model">police.evidence</field>
+        <field name="arch" type="xml">
+            <tree string="Evidence">
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="evidence_type"/>
+                <field name="collected_at"/>
+                <field name="collected_by_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_evidence_form" model="ir.ui.view">
+        <field name="name">police.evidence.form</field>
+        <field name="model">police.evidence</field>
+        <field name="arch" type="xml">
+            <form string="Evidence">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="case_id"/>
+                            <field name="evidence_type"/>
+                        </group>
+                        <group>
+                            <field name="collected_at"/>
+                            <field name="collected_by_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" widget="text"/>
+                    </group>
+                    <group>
+                        <field name="attachment_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_evidence" model="ir.actions.act_window">
+        <field name="name">Evidence</field>
+        <field name="res_model">police.evidence</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
+

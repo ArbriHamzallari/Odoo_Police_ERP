@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Weekly Roster Rotation -->
+        <record id="ir_cron_weekly_roster_rotation" model="ir.cron">
+            <field name="name">Weekly Roster Rotation</field>
+            <field name="model_id" ref="model_police_roster_line"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_weekly_roster_rotation()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Auto-checkout Attendance (every 15 minutes) -->
+        <record id="ir_cron_auto_checkout_attendance" model="ir.cron">
+            <field name="name">Auto-checkout Attendance</field>
+            <field name="model_id" ref="hr.model_hr_attendance"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_auto_checkout_attendance()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Auto-update Roster States (every 10 minutes) -->
+        <record id="ir_cron_auto_update_roster_states" model="ir.cron">
+            <field name="name">Auto-update Roster States</field>
+            <field name="model_id" ref="model_police_roster_line"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_auto_update_roster_states()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Daily Asset Maintenance Reminders -->
+        <record id="ir_cron_daily_asset_maintenance" model="ir.cron">
+            <field name="name">Daily Asset Maintenance Reminders</field>
+            <field name="model_id" ref="model_police_asset"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_daily_maintenance_reminders()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Daily Hotspot Computation -->
+        <record id="ir_cron_daily_hotspot_computation" model="ir.cron">
+            <field name="name">Daily Hotspot Computation</field>
+            <field name="model_id" ref="model_police_hotspot_bucket"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_daily_hotspot_computation()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Daily Patrol Recommendations -->
+        <record id="ir_cron_daily_patrol_recommendations" model="ir.cron">
+            <field name="name">Daily Patrol Recommendations</field>
+            <field name="model_id" ref="model_police_patrol_recommendation"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_daily_patrol_recommendations()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Monthly Performance Calculation (1st day of month) -->
+        <record id="ir_cron_monthly_performance" model="ir.cron">
+            <field name="name">Monthly Performance Calculation</field>
+            <field name="model_id" ref="model_police_performance_period"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_monthly_performance()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>
+

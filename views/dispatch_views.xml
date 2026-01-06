@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dispatch Assignment Views -->
+    <record id="view_police_dispatch_assignment_tree" model="ir.ui.view">
+        <field name="name">police.dispatch.assignment.tree</field>
+        <field name="model">police.dispatch.assignment</field>
+        <field name="arch" type="xml">
+            <tree string="Dispatch Assignments">
+                <field name="officer_id"/>
+                <field name="case_id"/>
+                <field name="state" widget="badge"/>
+                <field name="dispatch_time"/>
+                <field name="arrival_time"/>
+                <field name="distance_km"/>
+                <field name="eta_minutes"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_dispatch_assignment_form" model="ir.ui.view">
+        <field name="name">police.dispatch.assignment.form</field>
+        <field name="model">police.dispatch.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Dispatch Assignment">
+                <header>
+    <button name="action_arrive"
+            string="Mark Arrived"
+            type="object"
+            class="oe_highlight"
+            invisible="state in ['arrived','completed','cancelled']"/>
+    <button name="action_complete"
+            string="Complete"
+            type="object"
+            class="oe_highlight"
+            invisible="state in ['completed','cancelled']"/>
+    <field name="state" widget="statusbar" statusbar_visible="dispatched,arrived,completed"/>
+</header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="case_id"/>
+                            <field name="incident_id" readonly="1"/>
+                            <field name="officer_id"/>
+                            <field name="assigned_role_on_scene"/>
+                        </group>
+                        <group>
+                            <field name="dispatch_time"/>
+                            <field name="arrival_time"/>
+                            <field name="completion_time"/>
+                            <field name="distance_km"/>
+                            <field name="eta_minutes"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" widget="text"/>
+                    </group>
+
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_dispatch_assignment" model="ir.actions.act_window">
+        <field name="name">Dispatch Assignments</field>
+        <field name="res_model">police.dispatch.assignment</field>
+        <field name="view_mode">tree,form</field>
+
+    </record>
+
+    <!-- Medical Request Views -->
+    <record id="view_police_medical_request_tree" model="ir.ui.view">
+        <field name="name">police.medical.request.tree</field>
+        <field name="model">police.medical.request</field>
+        <field name="arch" type="xml">
+            <tree string="Medical Requests">
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="state" widget="badge"/>
+                <field name="requested_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_medical_request_form" model="ir.ui.view">
+        <field name="name">police.medical.request.form</field>
+        <field name="model">police.medical.request</field>
+        <field name="arch" type="xml">
+            <form string="Medical Request">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,dispatched,arrived,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="case_id"/>
+                            <field name="incident_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="requested_at"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <group string="Location">
+                        <group>
+                            <field name="location_lat"/>
+                            <field name="location_lng"/>
+                        </group>
+                        <group>
+                            <field name="location_address" widget="text"/>
+                            <field name="coordinates_message" widget="text" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" widget="text"/>
+                    </group>
+
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_medical_request" model="ir.actions.act_window">
+        <field name="name">Medical Requests</field>
+        <field name="res_model">police.medical.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Forensics Request Views -->
+    <record id="view_police_forensics_request_tree" model="ir.ui.view">
+        <field name="name">police.forensics.request.tree</field>
+        <field name="model">police.forensics.request</field>
+        <field name="arch" type="xml">
+            <tree string="Forensics Requests">
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="request_type"/>
+                <field name="state" widget="badge"/>
+                <field name="requested_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_forensics_request_form" model="ir.ui.view">
+        <field name="name">police.forensics.request.form</field>
+        <field name="model">police.forensics.request</field>
+        <field name="arch" type="xml">
+            <form string="Forensics Request">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="requested,assigned,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="case_id"/>
+                            <field name="incident_id" readonly="1"/>
+                            <field name="request_type"/>
+                        </group>
+                        <group>
+                            <field name="requested_at"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" widget="text"/>
+                    </group>
+
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_forensics_request" model="ir.actions.act_window">
+        <field name="name">Forensics Requests</field>
+        <field name="res_model">police.forensics.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Witness Statement Views -->
+    <record id="view_police_witness_statement_tree" model="ir.ui.view">
+        <field name="name">police.witness.statement.tree</field>
+        <field name="model">police.witness.statement</field>
+        <field name="arch" type="xml">
+            <tree string="Witness Statements">
+                <field name="name"/>
+                <field name="case_id"/>
+                <field name="witness_name"/>
+                <field name="taken_at"/>
+                <field name="taken_by_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_police_witness_statement_form" model="ir.ui.view">
+        <field name="name">police.witness.statement.form</field>
+        <field name="model">police.witness.statement</field>
+        <field name="arch" type="xml">
+            <form string="Witness Statement">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="case_id"/>
+                            <field name="case_witness_ids" invisible="1"/>
+                            <field name="person_id"/>
+                            <field name="witness_name"/>
+                            <field name="witness_contact"/>
+                        </group>
+                        <group>
+                            <field name="taken_by_id"/>
+                            <field name="taken_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="statement_text" widget="text" placeholder="Enter witness statement..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_witness_statement" model="ir.actions.act_window">
+        <field name="name">Witness Statements</field>
+        <field name="res_model">police.witness.statement</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
+
